@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demarie Pro | The Next-Gen Educational Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-950: #020617;
+            --indigo-600: #4f46e5;
+            --cyan-400: #22d3ee;
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--slate-950);
+        }
+        h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+        
+        .bg-grid {
+            background-image: radial-gradient(rgba(79, 70, 229, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-blur {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card-blur:hover {
+            border-color: rgba(79, 70, 229, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-4px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #818cf8, #22d3ee, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+            box-shadow: 0 10px 20px -10px rgba(79, 70, 229, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px -10px rgba(79, 70, 229, 0.6);
+        }
+    </style>
+</head>
+<body class="text-slate-200 selection:bg-indigo-500/30 overflow-x-hidden">
+
+    <div class="hero-glow"></div>
+    <div class="fixed inset-0 bg-grid z-[-1]"></div>
+
+    <!-- Alert Banner -->
+    <div class="relative z-[60] bg-indigo-600/10 border-b border-indigo-500/10 py-2.5 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-4 text-xs md:text-sm font-medium">
+            <span class="flex items-center gap-2">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                </span>
+                Ready for JSS & CBC 2026?
+            </span>
+            <a href="tel:+254797284996" class="text-indigo-400 hover:text-indigo-300 underline decoration-indigo-400/30 underline-offset-4 transition">Book a Demo today &rarr;</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tight flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white shadow-xl shadow-indigo-600/20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                </div>
+                <span>Demarie <span class="text-indigo-400">Pro</span></span>
+            </div>
+            
+            <div class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-400">
+                <a href="#features" class="hover:text-white transition">Features</a>
+                <a href="#ecosystem" class="hover:text-white transition">Ecosystem</a>
+                <a href="documentation.html" class="text-indigo-400 hover:text-white transition font-semibold">Documentation & How-To</a>
+                <a href="#about" class="hover:text-white transition">About Us</a>
+                <div class="h-4 w-[1px] bg-slate-800"></div>
+                <a href="tel:+254797284996" class="btn-primary px-6 py-2.5 rounded-full text-white transition">Reserve demo Slot</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="lg:hidden text-slate-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-6 pt-20 pb-32 grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-8 tracking-tight leading-[1.1]">
+                The Future of <span class="gradient-text">School Management</span> is Here.
+            </h1>
+            <p class="text-xl text-slate-400 mb-12 leading-relaxed">
+                Empower your institution with a high-performance ERP designed for the modern Kenyan educator. From CBC assessments to complex payroll, Demarie Pro handles the heavy lifting so you can focus on excellence.
+            </p>
+            <div class="flex flex-wrap gap-5">
+                <a href="tel:+254797284996" class="btn-primary px-8 py-4 rounded-2xl text-lg font-bold flex items-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+                    Book a Demo
+                </a>
+                <div class="flex gap-3">
+                    <a href="https://play.google.com/store/apps/details?id=ke.co.demariepro.demapro_mobile" target="_blank" class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition flex items-center gap-3 group" title="Download Demarie Pro">
+                        <svg class="w-7 h-7 text-emerald-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414L14.7381 12.5562L17.5229 9.77124C18.6791 10.4357 19.5 11.4589 19.5 12.5563C19.5 13.6538 18.6792 14.677 17.523 15.3414ZM13.8829 11.7011L3.52295 1.34131C4.0531 1.01184 4.70886 0.865479 5.3999 0.942749L13.8829 11.7011ZM13.8828 13.4116L5.39966 24.1699C4.70868 24.2472 4.05292 24.1008 3.52271 23.7714L13.8828 13.4116ZM2.61865 2.24561L12.9785 12.5563L2.61853 22.8669C2.22388 22.285 2 21.5724 2 20.8035V4.30908C2 3.54016 2.22388 2.82764 2.61865 2.24561Z"/></svg>
+                        <div class="hidden sm:block text-left">
+                            <div class="text-[9px] uppercase tracking-wider text-slate-500 font-bold leading-none mb-1">Get ERP</div>
+                            <div class="text-sm font-bold leading-none">Demarie Pro</div>
+                        </div>
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=ke.co.demariepro.elearning" target="_blank" class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition flex items-center gap-3 group" title="Download DLearn">
+                        <svg class="w-7 h-7 text-blue-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414L14.7381 12.5562L17.5229 9.77124C18.6791 10.4357 19.5 11.4589 19.5 12.5563C19.5 13.6538 18.6792 14.677 17.523 15.3414ZM13.8829 11.7011L3.52295 1.34131C4.0531 1.01184 4.70886 0.865479 5.3999 0.942749L13.8829 11.7011ZM13.8828 13.4116L5.39966 24.1699C4.70868 24.2472 4.05292 24.1008 3.52271 23.7714L13.8828 13.4116ZM2.61865 2.24561L12.9785 12.5563L2.61853 22.8669C2.22388 22.285 2 21.5724 2 20.8035V4.30908C2 3.54016 2.22388 2.82764 2.61865 2.24561Z"/></svg>
+                        <div class="hidden sm:block text-left">
+                            <div class="text-[9px] uppercase tracking-wider text-slate-500 font-bold leading-none mb-1">Get eLearning</div>
+                            <div class="text-sm font-bold leading-none">DLearn App</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-16 flex items-center gap-6">
+                <div class="flex -space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-slate-800 border-2 border-slate-950 flex items-center justify-center font-bold text-xs">J</div>
+                    <div class="w-10 h-10 rounded-full bg-slate-800 border-2 border-slate-950 flex items-center justify-center font-bold text-xs">M</div>
+                    <div class="w-10 h-10 rounded-full bg-indigo-600 border-2 border-slate-950 flex items-center justify-center font-bold text-xs ring-2 ring-indigo-500/20">50+</div>
+                </div>
+                <div class="text-sm text-slate-500 font-medium">
+                    Trusted by <span class="text-white">Active Educational Leaders</span> nationwide.
+                </div>
+            </div>
+        </div>
+
+        <div class="reveal relative delay-200">
+            <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-indigo-500/10 group">
+                <img src="https://cdn.demariepro.co.ke/uploads/landing/dashboard.png" alt="Demarie Pro Dashboard" class="w-full transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+            </div>
+            <!-- Floating Decorative Elements -->
+            <div class="absolute -bottom-8 -left-8 card-blur p-4 rounded-2xl shadow-2xl hidden md:block">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs uppercase text-slate-500 font-bold">CBC Reports</div>
+                        <div class="text-sm font-bold">100% Compliant</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-indigo-600/5 py-24 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 text-center">
+            <div class="reveal">
+                <div class="text-4xl font-bold mb-2 text-white">500+</div>
+                <div class="text-slate-500 font-medium tracking-wide text-sm uppercase">Active Schools</div>
+            </div>
+            <div class="reveal delay-100">
+                <div class="text-4xl font-bold mb-2 text-white">50k+</div>
+                <div class="text-slate-500 font-medium tracking-wide text-sm uppercase">Daily Users</div>
+            </div>
+            <div class="reveal delay-200">
+                <div class="text-4xl font-bold mb-2 text-white">99%</div>
+                <div class="text-slate-500 font-medium tracking-wide text-sm uppercase">Support Rating</div>
+            </div>
+            <div class="reveal delay-300">
+                <div class="text-4xl font-bold mb-2 text-white">Zero</div>
+                <div class="text-slate-500 font-medium tracking-wide text-sm uppercase">Paper Waste</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Intro / Features -->
+    <section id="features" class="max-w-7xl mx-auto px-6 py-32">
+        <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 italic">Built for the Modern Campus.</h2>
+            <p class="text-lg text-slate-400">Traditional school management is broken. Demarie Pro fixes it with an integrated platform that connects teachers, parents, and admins in real-time.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="reveal card-blur p-10 rounded-[32px]">
+                <div class="w-14 h-14 rounded-2xl bg-indigo-600/20 flex items-center justify-center text-indigo-400 mb-8">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">CBC & JSS Mastery</h3>
+                <p class="text-slate-400 leading-relaxed">Automate assessment rubrics, generate competency-based reports instantly, and track learner progress with pinpoint accuracy.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="reveal delay-100 card-blur p-10 rounded-[32px]">
+                <div class="w-14 h-14 rounded-2xl bg-cyan-600/20 flex items-center justify-center text-cyan-400 mb-8">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Financial Intelligence</h3>
+                <p class="text-slate-400 leading-relaxed">Integrated fee management with real-time M-Pesa tracking. Manage payroll, petty cash, and audited financials without leaving the platform.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="reveal delay-200 card-blur p-10 rounded-[32px]">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-600/20 flex items-center justify-center text-emerald-400 mb-8">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Staff & HR Ops</h3>
+                <p class="text-slate-400 leading-relaxed">Monitor staff performance, manage digital files, and streamline internal communication. A unified workspace for all your human resources.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem Map -->
+    <section id="ecosystem" class="bg-indigo-600/5 py-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal relative">
+                    <div class="absolute -z-10 w-[500px] h-[500px] bg-indigo-600/10 blur-[100px] -top-20 -left-20"></div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-10 leading-tight">One Ecosystem. <br><span class="text-indigo-400">Total Connection.</span></h2>
+                    
+                    <div class="space-y-8">
+                        <a href="https://play.google.com/store/apps/details?id=ke.co.demariepro.demapro_mobile" target="_blank" class="flex gap-6 group cursor-pointer hover:bg-white/5 p-4 -m-4 rounded-2xl transition">
+                            <div class="shrink-0 w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414L14.7381 12.5562L17.5229 9.77124C18.6791 10.4357 19.5 11.4589 19.5 12.5563C19.5 13.6538 18.6792 14.677 17.523 15.3414ZM13.8829 11.7011L3.52295 1.34131C4.0531 1.01184 4.70886 0.865479 5.3999 0.942749L13.8829 11.7011ZM13.8828 13.4116L5.39966 24.1699C4.70868 24.2472 4.05292 24.1008 3.52271 23.7714L13.8828 13.4116ZM2.61865 2.24561L12.9785 12.5563L2.61853 22.8669C2.22388 22.285 2 21.5724 2 20.8035V4.30908C2 3.54016 2.22388 2.82764 2.61865 2.24561Z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2">Demarie Pro ERP &rarr;</h4>
+                                <p class="text-slate-400">The central brain for administrators and teachers to manage data, exams, and finances.</p>
+                            </div>
+                        </a>
+
+                        <a href="https://play.google.com/store/apps/details?id=ke.co.demariepro.elearning" target="_blank" class="flex gap-6 group cursor-pointer hover:bg-white/5 p-4 -m-4 rounded-2xl transition">
+                            <div class="shrink-0 w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2">DLearn Portal &rarr;</h4>
+                                <p class="text-slate-400">A dedicated student ecosystem for digital content, assignment submissions, and virtual learning.</p>
+                            </div>
+                        </a>
+
+                        <div class="flex gap-6 group">
+                            <div class="shrink-0 w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-10l5 5 5-5m-5 5V3"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2">Omni-Channel Entry</h4>
+                                <p class="text-slate-400">Access from Android, iOS, or Web. Your data stays in perfect sync no matter the device.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal delay-300 pointer-events-none lg:translate-x-20">
+                    <!-- Dashboard Preview Representation -->
+                    <div class="w-full aspect-square bg-indigo-600/10 border border-indigo-500/20 rounded-full flex items-center justify-center relative scale-110 lg:scale-150">
+                        <div class="w-[70%] h-[70%] bg-indigo-600/20 border border-indigo-500/30 rounded-full flex items-center justify-center">
+                            <div class="w-[60%] h-[60%] bg-indigo-600/40 rounded-full shadow-[0_0_80px_rgba(79,70,229,0.3)]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Spotlight -->
+    <section id="features" class="max-w-7xl mx-auto px-6 py-32 space-y-40">
+        <div class="text-center max-w-3xl mx-auto reveal mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 italic">Real-World <span class="text-indigo-400 not-italic">Platform Mastery</span></h2>
+            <p class="text-slate-400 text-lg">Direct glimpses into the Demarie Pro mobile ecosystem. Designed for speed, clarity, and institutional control.</p>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="flex flex-col lg:flex-row items-center gap-20 reveal">
+            <div class="lg:w-1/2">
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-indigo-500/20 rounded-[40px] blur-2xl group-hover:bg-indigo-500/30 transition-all duration-700"></div>
+                    <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                        <img src="https://cdn.demariepro.co.ke/uploads/landing/feature_dashboard.png" alt="Dashboard Hub" class="w-full">
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 space-y-6">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-sm font-bold">
+                    Administrative Core
+                </div>
+                <h3 class="text-3xl md:text-4xl font-bold font-outfit">The Unified Dashboard Hub</h3>
+                <p class="text-slate-400 leading-relaxed text-lg">A consolidated birds-eye view of your entire institution. Monitor student enrollment, teacher activity, and upcoming events in real-time. Accessible, data-driven, and lightning-fast.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-slate-300">
+                        <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Instant Summary Statistics
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-300">
+                        <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Quick Access Attendance Logging
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Exams -->
+        <div class="flex flex-col lg:flex-row-reverse items-center gap-20 reveal">
+            <div class="lg:w-1/2">
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-blue-500/20 rounded-[40px] blur-2xl group-hover:bg-blue-500/30 transition-all duration-700"></div>
+                    <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                        <img src="https://cdn.demariepro.co.ke/uploads/landing/feature_exams.png" alt="Exam Center" class="w-full">
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 space-y-6 text-left">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-bold">
+                    Academic Excellence
+                </div>
+                <h3 class="text-3xl md:text-4xl font-bold font-outfit">Precision Exam Management</h3>
+                <p class="text-slate-400 leading-relaxed text-lg">Manage standard and consolidated exams with professional precision. Configure term schedules, track release statuses, and publish results securely with a single toggle.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-slate-300">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Secure Result Publishing
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-300">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Automated Mark Consolidations
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Classes -->
+        <div class="flex flex-col lg:flex-row items-center gap-20 reveal">
+            <div class="lg:w-1/2">
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-emerald-500/20 rounded-[40px] blur-2xl group-hover:bg-emerald-500/30 transition-all duration-700"></div>
+                    <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                        <img src="https://cdn.demariepro.co.ke/uploads/landing/feature_classes.png" alt="Class Management" class="w-full">
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 space-y-6">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-bold">
+                    Operational Insights
+                </div>
+                <h3 class="text-3xl md:text-4xl font-bold font-outfit">Dynamic Class Breakdown</h3>
+                <p class="text-slate-400 leading-relaxed text-lg">Gain deep visibility into your student demographics. Track gender distribution, class supervision, and stream transitions through a clean, intuitive visual interface.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-slate-300">
+                        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Demographic Visualizations
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-300">
+                        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Supervisor Assignment Tools
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- Subjects -->
+        <div class="flex flex-col lg:flex-row-reverse items-center gap-20 reveal">
+            <div class="lg:w-1/2">
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-purple-500/20 rounded-[40px] blur-2xl group-hover:bg-purple-500/30 transition-all duration-700"></div>
+                    <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                        <img src="https://cdn.demariepro.co.ke/uploads/landing/feature_subjects.png" alt="Subject Allocation" class="w-full">
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 space-y-6">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm font-bold">
+                    Curriculum Planning
+                </div>
+                <h3 class="text-3xl md:text-4xl font-bold font-outfit">Integrated Subject Allocation</h3>
+                <p class="text-slate-400 leading-relaxed text-lg">Streamline your academic planning with digitized subject allocation. Assign core and elective subjects to classes with a simple interface that prevents scheduling conflicts and ensures curriculum coverage.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-slate-300">
+                        <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Bulk Subject Assignment
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-300">
+                        <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Teacher-Subject Mapping
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="flex flex-col lg:flex-row items-center gap-20 reveal">
+            <div class="lg:w-1/2">
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-orange-500/20 rounded-[40px] blur-2xl group-hover:bg-orange-500/30 transition-all duration-700"></div>
+                    <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl text-center">
+                        <img src="https://cdn.demariepro.co.ke/uploads/landing/feature_notifications.png" alt="Smart Notifications" class="w-full">
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 space-y-6">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-bold">
+                    User Engagement
+                </div>
+                <h3 class="text-3xl md:text-4xl font-bold font-outfit">Real-Time Smart Notifications</h3>
+                <p class="text-slate-400 leading-relaxed text-lg">Keep your staff and parents informed with instant alerts. From report card readiness to school-wide announcements, our notification system ensures critical information is never missed.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-slate-300">
+                        <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Report Card Ready Alerts
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-300">
+                        <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Direct PDF Download Links
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge & Support Center -->
+    <section id="knowledge" class="max-w-7xl mx-auto px-6 py-32">
+        <div class="grid lg:grid-cols-5 gap-20">
+            <!-- Left: FAQ -->
+            <div class="lg:col-span-2 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-10 leading-tight italic">Support & <br><span class="text-indigo-400 font-bold not-italic">Knowledge Center</span></h2>
+                <div class="space-y-4">
+                    <details class="group card-blur rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden transition-all duration-300">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+                            <h4 class="text-lg font-bold">How long does implementation take?</h4>
+                            <span class="transition-transform duration-300 group-open:rotate-180">
+                                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-400 leading-relaxed text-sm">
+                            Typical setup takes less than 48 hours. Our team handles the initial data migration from your legacy systems (Excel/Paper) ensuring zero downtime for your staff.
+                        </div>
+                    </details>
+
+                    <details class="group card-blur rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden transition-all duration-300">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+                            <h4 class="text-lg font-bold">Is our school data secure?</h4>
+                            <span class="transition-transform duration-300 group-open:rotate-180">
+                                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-400 leading-relaxed text-sm">
+                            Yes. We use industry-standard encryption (AES-256) and daily encrypted backups. Your data is restricted by role-based access, meaning only authorized personnel can view sensitive financial or academic records.
+                        </div>
+                    </details>
+
+                    <details class="group card-blur rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden transition-all duration-300">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+                            <h4 class="text-lg font-bold">Does it work offline?</h4>
+                            <span class="transition-transform duration-300 group-open:rotate-180">
+                                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-400 leading-relaxed text-sm">
+                            The mobile app supports offline caching for attendance and basic record-keeping. Data synchronizes automatically once a stable internet connection is restored.
+                        </div>
+                    </details>
+
+                    <details class="group card-blur rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden transition-all duration-300">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+                            <h4 class="text-lg font-bold">How do parents access reports?</h4>
+                            <span class="transition-transform duration-300 group-open:rotate-180">
+                                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-400 leading-relaxed text-sm">
+                            Once marks are published, parents receive an automated SMS with a secure link to download the student's report card or view it directly via the DLearn portal.
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Right: Visual Guides -->
+            <div class="lg:col-span-3 space-y-12">
+                <div class="reveal delay-100 flex flex-col md:flex-row gap-8 items-center card-blur p-8 rounded-3xl border-l-4 border-indigo-500/50">
+                    <div class="w-full md:w-48 shrink-0 aspect-video rounded-xl overflow-hidden border border-white/5">
+                        <img src="https://cdn.demariepro.co.ke/uploads/landing/guide_cbc_setup.png" alt="CBC Setup" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3">Guide: Setting up CBC</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">Learn how to configure competency levels, add learning outcome rubrics, and generate the 2026-compliant report cards in just a few clicks.</p>
+                        <a href="#" class="text-indigo-400 font-bold text-sm hover:underline">Read Full Guide &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="reveal delay-200 flex flex-col md:flex-row gap-8 items-center card-blur p-8 rounded-3xl border-l-4 border-emerald-500/50">
+                    <div class="w-full md:w-48 shrink-0 aspect-video rounded-xl overflow-hidden border border-white/5">
+                        <img src="https://cdn.demariepro.co.ke/uploads/landing/guide_finance_mgmt.png" alt="Finance Management" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3">Guide: Fee Invoicing</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">A complete walkthrough of the financial module: automating bulk invoices, tracking M-Pesa payments, and managing student arrears automatically.</p>
+                        <a href="#" class="text-emerald-400 font-bold text-sm hover:underline">Read Full Guide &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="reveal delay-300 flex flex-col md:flex-row gap-8 items-center card-blur p-8 rounded-3xl border-l-4 border-blue-500/50">
+                    <div class="w-full md:w-48 shrink-0 aspect-video rounded-xl overflow-hidden border border-white/5">
+                        <img src="https://cdn.demariepro.co.ke/uploads/landing/guide_dlearn_student.png" alt="DLearn Student" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3">Guide: The Student Experience</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">Discover how to onboard students to the DLearn portal, assign digital content, and monitor quiz results from the admin dashboard.</p>
+                        <a href="#" class="text-blue-400 font-bold text-sm hover:underline">Read Full Guide &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="max-w-7xl mx-auto px-6 py-40">
+        <div class="reveal card-blur p-16 md:p-24 rounded-[40px] text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/10 via-transparent to-cyan-500/10"></div>
+            <div class="relative z-10 max-w-2xl mx-auto">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8 italic">Ready to Lead?</h2>
+                <p class="text-xl text-slate-400 mb-12">Join hundreds of schools across Kenya who have already made the switch to modern management.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                    <a href="tel:+254797284996" class="btn-primary w-full sm:w-auto px-10 py-5 rounded-2xl text-xl font-bold">
+                        Book Your Live Demo
+                    </a>
+                    <a href="mailto:info@demariepro.co.ke" class="w-full sm:w-auto px-10 py-5 rounded-2xl text-xl font-bold bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                        Email Inquiry
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Footer -->
+    <footer id="about" class="border-t border-white/5 pt-20 pb-10 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-full lg:col-span-1">
+                    <div class="text-2xl font-bold tracking-tight flex items-center gap-3 mb-6">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        </div>
+                        <span>Demarie Pro</span>
+                    </div>
+                    <p class="text-slate-500 leading-relaxed mb-8">
+                        The ultimate educational workspace built for Kenya, by Kenyans. Empowering the next generation through digital transformation.
+                    </p>
+                </div>
+                
+                <div>
+                    <h5 class="text-white font-bold mb-6">Product</h5>
+                    <ul class="space-y-4 text-slate-500 text-sm font-medium">
+                        <li><a href="#" class="hover:text-indigo-400 transition">CBC Portal</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Finance Module</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">DLearn Ecosystem</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Mobile Apps (Android/iOS)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-bold mb-6">Company</h5>
+                    <ul class="space-y-4 text-slate-500 text-sm font-medium">
+                        <li><a href="#" class="hover:text-indigo-400 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Support Center</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Partner Program</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-bold mb-6">Contact</h5>
+                    <ul class="space-y-4 text-slate-500 text-sm font-medium">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            +254 797 284 996
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            Nairobi, Kenya
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center border-t border-white/5 pt-10 text-slate-600 text-xs font-semibold tracking-wider uppercase">
+                <p>&copy; 2026 Demarie Pro Systems. All rights reserved.</p>
+                <p class="mt-4 md:mt-0">Built in Nairobi. Serving Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactivity Script -->
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Glass nav background shift on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('glass-nav');
+            } else {
+                // nav.classList.remove('glass-nav'); // Keep it blurred for consistency in this design
+            }
+        });
+    </script>
+</body>
+</html>
